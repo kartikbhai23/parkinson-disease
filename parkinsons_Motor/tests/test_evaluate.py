@@ -118,3 +118,17 @@ def test_help_lists_only_canonical_task_ids(capsys):
     out = capsys.readouterr().out
     assert "fragile_patient" in out and "public" in out
     assert "beta_suppression" not in out and "full_episode" not in out
+
+
+def test_cli_rejects_unknown_patient_profile(capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["--patient-profile", "balance"])
+    assert exc.value.code == 2
+    err = capsys.readouterr().err
+    assert "invalid choice: 'balance'" in err
+    assert "balanced" in err
+
+
+def test_cli_accepts_valid_patient_profile(tmp_path):
+    config = _cli_config(tmp_path, "--tasks", "easy", "--patient-profile", "balanced")
+    assert config["patient_profile_id"] == "balanced"

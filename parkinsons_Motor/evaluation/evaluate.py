@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from parkinsons_Motor.evaluation.eval_suite import provenance, summarize_scores
+from parkinsons_Motor.patient_profiles import PROFILE_REGISTRY
 from parkinsons_Motor.policies import EpisodeResult, list_policies, make_policy, run_episode
 from parkinsons_Motor.tasks.registry import TASK_REGISTRY
 
@@ -173,7 +174,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     ap.add_argument("--seeds", nargs="+", default=["0-9"], help="seeds or ranges, e.g. 0-9 42")
     ap.add_argument(
-        "--patient-profile", default=None, help="patient profile id (default: the task's)"
+        "--patient-profile",
+        default=None,
+        choices=sorted(PROFILE_REGISTRY),
+        help="patient profile id (default: the task's)",
     )
     ap.add_argument("--out", type=Path, default=None, help="write <out>.json and <out>.csv")
     ap.add_argument(
